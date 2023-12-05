@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,6 +10,7 @@ using System.Threading.Tasks;
 namespace StokTakip.Models
 {
     [Table("Müşteriler")]
+    [Index(nameof(Telefon), IsUnique = true)]
     public class Müşteri
     {
         [Key]
@@ -19,17 +21,17 @@ namespace StokTakip.Models
         public string AdSoyad { get; set; }
 
         [MaxLength(45)]
-        public string FirmaAdı { get; set; }
+        public string? FirmaAdı { get; set; }
 
         [Required]
         [MaxLength(20)]
         public string Telefon { get; set; }
 
         [MaxLength(45)]
-        public string Eposta { get; set; }
+        public string? Eposta { get; set; }
 
         [MaxLength(255)]
-        public string Adres { get; set; }
+        public string? Adres { get; set; }
 
         public virtual ICollection<Müşteri> Satışlar { get; set; } = new HashSet<Müşteri>();
 

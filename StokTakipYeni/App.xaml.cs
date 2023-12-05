@@ -1,4 +1,5 @@
-﻿using System;
+﻿using StokTakipYeni.Models;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -13,5 +14,9 @@ namespace StokTakipYeni
     /// </summary>
     public partial class App : Application
     {
+        public App() 
+        {
+            Db.Initialize();
+        }
     }
 }

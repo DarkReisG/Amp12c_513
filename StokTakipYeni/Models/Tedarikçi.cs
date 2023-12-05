@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,6 +10,9 @@ using System.Threading.Tasks;
 namespace StokTakip.Models
 {
     [Table("Tedarikçiler")]
+    [Index(nameof(FirmaAdı), IsUnique = true)]
+    [Index(nameof(Telefon), IsUnique = true)]
+    [Index(nameof(Eposta), IsUnique = true)]
     public class Tedarikçi
     {
         [Key]
@@ -27,7 +31,7 @@ namespace StokTakip.Models
         public string Telefon { get; set; }
 
         [MaxLength(45)]
-        public string Eposta { get; set; }
+        public string? Eposta { get; set; }
 
         [Required]
         [MaxLength(255)]

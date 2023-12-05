@@ -27,7 +27,7 @@ namespace StokTakip.Models
         public DateTime İşlemZamanı { get; set; }
 
         [Required]
-        public string Açıklama { get; set; }
+        public string? Açıklama { get; set; }
 
         public virtual ICollection<SatışDetayı> SatışDetayları { get; set; } = new HashSet<SatışDetayı>();
     }

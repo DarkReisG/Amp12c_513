@@ -1,4 +1,5 @@
-﻿using System;
+﻿using StokTakipYeni.View;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +24,8 @@ namespace StokTakipYeni
         public MainWindow()
         {
             InitializeComponent();
+            KategoriKaydıWindow window = new();
+            window.Show();
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -9,6 +10,7 @@ using System.Threading.Tasks;
 namespace StokTakip.Models
 {
     [Table("Ürünler")]
+    [Index(nameof(ÜrünAdı), IsUnique = true)]
     public class Ürün
     {
         [Key]
@@ -35,7 +37,7 @@ namespace StokTakip.Models
         public decimal Fiyat { get; set; }
 
         [MaxLength(45)]
-        public string Açıklama { get; set; }
+        public string? Açıklama { get; set; }
 
         public virtual ICollection<SatışDetayı> SatışDetayları { get; set; } = new HashSet<SatışDetayı>();
     }
