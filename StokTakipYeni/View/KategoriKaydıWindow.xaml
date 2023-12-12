@@ -5,9 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StokTakipYeni.View"
         mc:Ignorable="d"
-        Title="KategoriKaydıWindow" Height="450" Width="800">
+        Title="Kategori Kaydı" SizeToContent="Height" Height="450" Width="800" MinHeight="300" MinWidth="500" >
     <Grid>
-        <GroupBox Header="Bilgi Girişi" Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        
+        <GroupBox Header="Bilgi Girişi" Margin="10" Grid.Row="0" HorizontalAlignment="Center" Width="500">
             <StackPanel VerticalAlignment="Center">
                 <Button Content="Yeni Kayıt" HorizontalAlignment="Right" Width="70" Height="25"/>
 
@@ -23,5 +29,12 @@
                 </StackPanel>
             </StackPanel>
         </GroupBox>
+
+        <DataGrid AutoGenerateColumns="False" MinHeight="100" Grid.Row="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Kategori Adı" Binding="{Binding KategoriAdı}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        
     </Grid>
 </Window>
