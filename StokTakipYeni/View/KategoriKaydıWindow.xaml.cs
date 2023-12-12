@@ -1,4 +1,5 @@
-﻿using System;
+﻿using StokTakipYeni.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,13 @@ namespace StokTakipYeni.View
         public KategoriKaydıWindow()
         {
             InitializeComponent();
+            Listele();
+        }
+
+        private void Listele()
+        {
+            var kategoriler = Db.Context.Kategoriler.ToList();
+            DgKategoriler.ItemsSource = kategoriler;
         }
     }
 }
