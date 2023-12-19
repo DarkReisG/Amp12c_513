@@ -30,7 +30,7 @@
             </StackPanel>
         </GroupBox>
 
-        <DataGrid x:Name="DgKategoriler" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1">
+        <DataGrid x:Name="DgKategoriler" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgKategoriler_SelectionChanged">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Kategori Adı" Binding="{Binding KategoriAdı}"/>
             </DataGrid.Columns>
