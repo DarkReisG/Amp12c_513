@@ -68,9 +68,25 @@ namespace StokTakipYeni.View
 
         private void BtnSil_Click(Object sender, RoutedEventArgs e)
         {
-
+            Kategori? seçiliKategori = (Kategori)DgKategoriler.SelectedItem;
+            if (seçiliKategori != null) 
+            {
+                var cevap = MessageBox.Show("Seçili kategori silinecek. Devam edilsin mi?", "Sil", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if(cevap == MessageBoxResult.Yes)
+                {
+                    try
+                    {
+                        Db.Context.Kategoriler.Remove(seçiliKategori);
+                        Db.Context.SaveChanges();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Silme işlemi sırasında bir hata oluştu.", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                    Listele();
+                }
+            }      
         }
-
         private void BtnGüncelle_Click(Object sender, RoutedEventArgs e)
         {
 
