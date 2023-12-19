@@ -1,4 +1,5 @@
-﻿using StokTakipYeni.Models;
+﻿using StokTakip.Models;
+using StokTakipYeni.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,6 +31,49 @@ namespace StokTakipYeni.View
         {
             var kategoriler = Db.Context.Kategoriler.ToList();
             DgKategoriler.ItemsSource = kategoriler;
+        }
+
+        private void BtnEkle_Click(Object sender, RoutedEventArgs e)
+        {
+
+            if (string.IsNullOrWhiteSpace(TbKategoriAdı.Text))
+            {
+                MessageBox.Show("Lütfen bir kategori adı yazın.", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+
+            try
+            {
+                Kategori kategori = new Kategori()
+                {
+                    KategoriAdı = TbKategoriAdı.Text
+                };
+                Db.Context.Kategoriler.Add(kategori);
+                Db.Context.SaveChanges();
+                Listele();
+                TbKategoriAdı.Clear();
+
+            }
+            catch
+            {
+                MessageBox.Show("Kayıt sırasında bir hata oluştu.", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnYeniKayıt_Click(Object sender, RoutedEventArgs e) 
+        {
+
+        }
+
+        private void BtnSil_Click(Object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void BtnGüncelle_Click(Object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
