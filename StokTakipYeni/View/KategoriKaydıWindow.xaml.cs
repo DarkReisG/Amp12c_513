@@ -63,7 +63,8 @@ namespace StokTakipYeni.View
 
         private void BtnYeniKayıt_Click(Object sender, RoutedEventArgs e)
         {
-
+            DgKategoriler.SelectedItem = null;
+            TbKategoriAdı.Clear();
         }
 
         private void BtnSil_Click(Object sender, RoutedEventArgs e)
@@ -115,7 +116,7 @@ namespace StokTakipYeni.View
         private void DgKategoriler_SelectionChanged(object sender, SelectionChangedEventArgs e) 
         {
             Kategori? seçiliKategori = (Kategori)DgKategoriler.SelectedItem;
-            TbKategoriAdı.Text = seçiliKategori?.KategoriAdı;
+            TbKategoriAdı.Text = seçiliKategori?.KategoriAdı; //Seçili kategori boşsa null değeri verir.
         }
     }
 }
